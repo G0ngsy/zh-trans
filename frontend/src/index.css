@@ -190,3 +190,15 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 }
 
 .home-page .home-hero { flex-wrap: wrap; column-gap: 8px; row-gap: 0; }
+
+/* HF vocabulary keeps a compact two-column reading order on mobile. */
+.hf-result .result-words { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hf-result .result-word { padding: 12px; flex-direction: column; gap: 6px; }
+.hf-result .result-word .hanzi { font-size: 25px; margin: 0 0 3px; overflow-wrap: anywhere; }
+.hf-result .result-word .pinyin { font-size: 14px; overflow-wrap: anywhere; }
+.hf-result .result-word .word-meaning { font-size: 14px; line-height: 1.6; }
+.hf-result .result-word .word-actions { flex-direction: row; align-self: flex-end; gap: 0; }
+.hf-result .result-word .icon-button { width: 44px; height: 44px; min-width: 44px; }
+.hf-translation { margin-top: 20px; padding: 18px; }
+.hf-translation h2 { font-size: 17px; font-weight: 700; }
+.hf-translation .translation { margin-top: 12px; padding-top: 12px; font-size: 17px; }
