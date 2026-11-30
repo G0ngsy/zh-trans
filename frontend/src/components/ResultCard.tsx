@@ -76,10 +76,10 @@ export default function ResultCard({ imageUrl, result, onRetry }: ResultCardProp
       <div className="voice-controls"><button className="primary-button" onClick={() => activeSegment ? stop() : void playAudio(result.original, gender)}>{isPlaying || activeSegment ? <Pause size={19}/> : <Volume2 size={19}/>} {activeSegment ? '재생 정지' : '문장 듣기'}</button><div className="voice-options" role="group" aria-label="발음 목소리">{(['female','male'] as const).map(value => <button key={value} aria-pressed={gender === value} onClick={() => setGender(value)}>{value === 'female' ? '여성' : '남성'}</button>)}</div></div>
       {result.hanja_read && <p className="hanja-reading"><span>한국식 독음</span> {result.hanja_read}</p>}
     </article>
-    <div className="word-section-heading"><h2>단어 뜻 풀이</h2><span>마음에 드는 단어를 모아보세요</span></div><p className="status-message" role="status">{saveMessage}</p>
+    <div className="word-section-heading"><h2>단어 뜻 풀이</h2>{!isHf && <span>마음에 드는 단어를 모아보세요</span>}</div><p className="status-message" role="status">{saveMessage}</p>
     <div className="result-words">{Array.isArray(result.literary) && result.literary.filter(item => /[\u4e00-\u9fff]/.test(item.word || '')).map((item, i) => <article className="paper-card result-word" key={`${item.word}-${i}`}><div>{isHf && <h3 className="hanzi">{item.word}</h3>}<p className="pinyin">{item.pinyin}</p>{!isHf && <h3 className="hanzi">{item.word}</h3>}<p className="word-meaning">{item.meaning}</p></div><div className="word-actions"><button className="icon-button listen-button" onClick={() => void playAudio(item.word, gender)} aria-label={`${item.word} 발음 듣기`}><Volume2 size={21}/></button><button className="icon-button save-button" onClick={() => saveToVocab(item.word, item.meaning, item.pinyin)} aria-label={`${item.word} ${savedWords.has(item.word) ? '저장됨' : '저장'}`} aria-pressed={savedWords.has(item.word)} disabled={savedWords.has(item.word)}>{savedWords.has(item.word) ? <Check size={21}/> : <Plus size={21}/>}</button></div></article>)}</div>
     {isHf && <article className="paper-card hf-translation"><h2>전체 문장 해석</h2>{translation}</article>}
-    <aside className="learning-note">단어의 뜻과 문장 전체의 의미를 함께 살펴보세요. 듣기 버튼으로 성조를 익히고, + 버튼으로 단어를 저장할 수 있어요.</aside>
+    {!isHf && <aside className="learning-note">단어의 뜻과 문장 전체의 의미를 함께 살펴보세요. 듣기 버튼으로 성조를 익히고, + 버튼으로 단어를 저장할 수 있어요.</aside>}
     <button className="primary-button retry-button" onClick={onRetry}><RefreshCcw size={18}/>다른 중국어 분석하기</button>
   </section>;
 }

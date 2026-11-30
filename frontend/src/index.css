@@ -198,7 +198,11 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .hf-result .result-word .pinyin { font-size: 14px; overflow-wrap: anywhere; }
 .hf-result .result-word .word-meaning { font-size: 14px; line-height: 1.6; }
 .hf-result .result-word .word-actions { flex-direction: row; align-self: flex-end; gap: 0; }
-.hf-result .result-word .icon-button { width: 44px; height: 44px; min-width: 44px; }
+.hf-result .result-word .icon-button { width: 44px; height: 44px; min-width: 44px; position: relative; background: transparent; border: 0; }
+.hf-result .result-word .icon-button::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; pointer-events: none; }
+.hf-result .result-word .listen-button::before { background: var(--soft-green); }
+.hf-result .result-word .save-button::before { border: 1px solid #d5e4d7; }
+.hf-result .result-word .icon-button svg { width: 16px; height: 16px; position: relative; }
 .hf-translation { margin-top: 20px; padding: 18px; }
 .hf-translation h2 { font-size: 17px; font-weight: 700; }
 .hf-translation .translation { margin-top: 12px; padding-top: 12px; font-size: 17px; }
