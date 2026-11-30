@@ -47,11 +47,11 @@ function App() {
 
   // --- 0. 시작 화면 제어 로직 ---
   useEffect(() => {
-    // 이미지가 표시된 뒤 최소 1.5초 동안 시작 화면을 유지합니다.
+    // 이미지가 표시된 뒤 최소 2초 동안 시작 화면을 유지합니다.
     if (!splashImageReady) return;
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 1500);
+    }, 2000);
     return () => clearTimeout(timer);
   }, [splashImageReady]);
 
