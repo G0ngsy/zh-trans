@@ -11,7 +11,7 @@ const floatingTexts = [
   { text: '发现', kind: 'hanzi', x: 0, y: -72, delay: 1.4 },
   { text: 'fā xiàn', kind: 'pinyin', x: 75, y: -90, delay: 1.75 },
 ];
-export default function SplashScreen() {
+export default function SplashScreen({ onImageReady }: { onImageReady?: () => void }) {
   const reduced = useReducedMotion();
   const [appearances] = useState(() => {
     const shuffle = <T,>(items: T[]) => {
@@ -43,12 +43,11 @@ export default function SplashScreen() {
   return (
     <motion.div className="panda-splash" role="status" aria-label="한어렌즈를 시작하고 있어요" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
       <div className="panda-splash__content">
-        <p className="panda-splash__eyebrow">작은 발견, 넓어지는 세상</p>
         <div className="panda-splash__scene" aria-hidden="true">
           <div className="panda-splash__halo" />
           <div className="panda-splash__mascot">
             <div className="panda-splash__art">
-              <img src={panda} alt="" width="677" height="369" fetchPriority="high" />
+              <img src={panda} alt="" width="677" height="369" fetchPriority="high" onLoad={onImageReady} onError={onImageReady} />
               <svg className="panda-splash__eyes" viewBox="0 0 677 369" fill="none">
                 <g className="panda-splash__blink">
                   <ellipse cx="401" cy="166" rx="10" ry="12" fill="#67564e" />
@@ -70,8 +69,8 @@ export default function SplashScreen() {
         <h1 className="panda-splash__title">한어<span>렌즈</span></h1>
         <p className="panda-splash__english">HANYU LENS</p>
         <p className="panda-splash__caption">책 속의 중국어가, 나의 단어가 되는 순간</p>
+        <div className="panda-splash__loading" aria-hidden="true"><i /></div>
       </div>
-      <div className="panda-splash__loading" aria-hidden="true"><i /><i /><i /></div>
     </motion.div>
   );
 }

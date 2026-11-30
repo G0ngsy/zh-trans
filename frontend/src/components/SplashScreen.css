@@ -1,6 +1,5 @@
 .panda-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fcfaf4;color:#233d36}
 .panda-splash__content{text-align:center;width:100%;padding:24px 16px 60px}
-.panda-splash__eyebrow{font-size:11px;letter-spacing:.2em;color:#8b9588;margin-bottom:22px}
 .panda-splash__scene{position:relative;width:340px;height:320px;max-width:100%;margin:auto}
 .panda-splash__halo{position:absolute;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,#e3f0dc,transparent 72%);left:50%;top:55%;transform:translate(-50%,-50%)}
 .panda-splash__mascot{position:absolute;inset:90px -70px 0;transform-origin:60% 80%}
@@ -8,9 +7,10 @@
 .panda-splash__title{font-size:34px;font-weight:800;letter-spacing:-.055em;margin:2px 0 5px;line-height:1.3}.panda-splash__title span{color:#4c9879}
 .panda-splash__english{font-size:10px;letter-spacing:.34em;color:#8c9789;margin:0}
 .panda-splash__caption{font-size:12px;color:#92978a;margin:23px 0 0;word-break:keep-all}
-.panda-splash__loading{position:absolute;bottom:max(38px,env(safe-area-inset-bottom));display:flex;gap:7px}
-.panda-splash__loading i{width:5px;height:5px;border-radius:50%;background:#81aa8c}
-@media(max-height:600px){.panda-splash__scene{height:240px;width:290px}.panda-splash__eyebrow{margin-bottom:0}.panda-splash__caption{margin-top:12px}.panda-splash__content{padding-bottom:30px}}
+.panda-splash__loading{position:relative;width:190px;max-width:70%;height:4px;margin:14px auto 0;overflow:hidden;border-radius:999px;background:#e8ece6}
+.panda-splash__loading i{position:absolute;inset:0;display:block;border-radius:inherit;background:linear-gradient(90deg,#d8f3df 0%,#8ac6a0 45%,#287650 100%);animation:panda-loading 1.5s linear infinite}
+@keyframes panda-loading{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-height:600px){.panda-splash__scene{height:240px;width:290px}.panda-splash__caption{margin-top:12px}.panda-splash__content{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){.panda-splash *{animation:none!important}}
 .panda-splash__mascot{display:flex;align-items:center;justify-content:center}
 .panda-splash__art{position:relative;height:100%;width:auto;max-width:100%;aspect-ratio:677/369;flex-shrink:0}

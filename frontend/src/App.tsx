@@ -39,6 +39,7 @@ interface AnalysisResult {
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [splashImageReady, setSplashImageReady] = useState(false);
   const [view, setView] = useState<ViewState>('HOME');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -46,12 +47,13 @@ function App() {
 
   // --- 0. 시작 화면 제어 로직 ---
   useEffect(() => {
-     // 2.5초 뒤에 시작 화면을 닫음
+    // 이미지가 표시된 뒤 최소 1.5초 동안 시작 화면을 유지합니다.
+    if (!splashImageReady) return;
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 2500);
+    }, 1500);
     return () => clearTimeout(timer);
-  }, []);
+  }, [splashImageReady]);
 
   // 1. 화면 이동을 담당하는 통합 함수 (기록을 쌓으면서 이동)
   const navigateTo = (nextView: ViewState) => {
@@ -196,7 +198,7 @@ const analyzeText = async (text: string) => {
     <div className="app-shell">
       {/* 시작 화면이 true일 때만 보여줌 */}
       <AnimatePresence>
-        {showSplash && <SplashScreen key="splash" />}
+        {showSplash && <SplashScreen key="splash" onImageReady={() => setSplashImageReady(true)} />}
       </AnimatePresence>
 
       {!showSplash && (
