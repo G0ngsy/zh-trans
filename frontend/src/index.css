@@ -97,11 +97,24 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .primary-button:disabled { background: #e5e7e2; color: #687267; }
 .secondary-button { background: var(--soft-green); color: var(--primary); }
 .home-note { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 0 0; }
-.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: #faf8f5f5; backdrop-filter: blur(12px); }
-.bottom-nav > div { max-width: 600px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); height: 76px; }
-.bottom-nav button { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; font-size: 11px; color: #626c62; min-width: 44px; }
+@property --nav-center { syntax: '<percentage>'; inherits: true; initial-value: 16.6667%; }
+.bottom-nav { --nav-center: 16.6667%; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; transition: --nav-center .25s ease-in-out; }
+.bottom-nav[data-selected='scan'] { --nav-center: 50%; }
+.bottom-nav[data-selected='vocab'] { --nav-center: 83.3333%; }
+.bottom-nav > div { position: relative; max-width: 600px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); height: calc(76px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); isolation: isolate; }
+.bottom-nav::before { content: ''; position: absolute; inset: 0; background: var(--paper); }
+.bottom-nav > div::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--surface, #fff); border-radius: 18px 18px 0 0; mask-image: radial-gradient(circle 32px at var(--nav-center) 16px, transparent 31px, #000 32px); }
+.bottom-nav button { position: relative; display: flex; align-items: center; flex-direction: column; justify-content: flex-start; padding-top: 3px; gap: 0; font-size: 11px; color: #626c62; min-width: 44px; z-index: 1; }
+.bottom-nav .nav-icon { height: 46px; width: 46px; display: grid; place-items: center; transition: transform .25s ease-in-out, color .25s ease-in-out; }
+.bottom-nav button > span:last-child { line-height: 20px; }
 .bottom-nav button[aria-current='page'] { color: var(--primary); font-weight: 800; }
-.scan-circle { display: grid; place-items: center; width: 51px; height: 51px; background: var(--primary); color: white; border-radius: 50%; margin-top: -18px; box-shadow: 0 5px 12px #00673825; border: 4px solid var(--paper); }
+.nav-selection { position: absolute; top: -7px; left: calc(16.6667% - 23px); width: 46px; height: 46px; border-radius: 50%; background: var(--primary); box-shadow: 0 2px 5px #00673812; pointer-events: none; transition: left .25s ease-in-out; }
+.bottom-nav[data-selected='scan'] .nav-selection { left: calc(50% - 23px); }
+.bottom-nav[data-selected='vocab'] .nav-selection { left: calc(83.3333% - 23px); }
+.bottom-nav[data-selected='home'] button:nth-of-type(1) .nav-icon,
+.bottom-nav[data-selected='scan'] button:nth-of-type(2) .nav-icon,
+.bottom-nav[data-selected='vocab'] button:nth-of-type(3) .nav-icon { transform: translateY(-10px); color: white; }
+@media (prefers-reduced-motion: reduce) { .bottom-nav, .nav-selection, .bottom-nav .nav-icon { transition: none; } }
 .page-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 28px 0 24px; color: var(--primary); }
 .page-title h1 { color: var(--ink); font-size: 26px; font-weight: 800; letter-spacing: -.055em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .count-badge { font-size: 12px; font-weight: 500; background: var(--soft-green); border-radius: 20px; padding: 5px 10px; color: #2c3531; white-space: nowrap; letter-spacing: 0; }
