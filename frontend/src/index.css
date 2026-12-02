@@ -217,3 +217,9 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .result-translation { margin-top: 20px; padding: 18px; }
 .result-translation h2 { font-size: 17px; font-weight: 700; }
 .result-translation .translation { margin-top: 12px; padding-top: 12px; font-size: 17px; }
+
+.text-input-box { position: relative; background: var(--secondary-surface); border-radius: 12px; padding-bottom: 54px; }
+.text-input-box:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.text-analysis .text-input-box textarea { display: block; background: transparent; outline: none; }
+.text-analysis .text-input-box .input-footer { position: absolute; right: 8px; bottom: 8px; margin: 0; }
+.with-bottom-nav { overflow-x: clip; }

@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { ArrowLeft } from 'lucide-react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import pandaLoadingImg from './assets/panda01.png';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
@@ -38,6 +38,7 @@ interface AnalysisResult {
 }
 
 function App() {
+  const reduceMotion = useReducedMotion();
   const [showSplash, setShowSplash] = useState(true);
   const [splashImageReady, setSplashImageReady] = useState(false);
   const [view, setView] = useState<ViewState>('HOME');
@@ -207,6 +208,7 @@ const analyzeText = async (text: string) => {
           {view !== 'REALTIME' && view !== 'CAMERA' && <Header onLogoClick={goHome} />}
 
           <main className={['HOME', 'VOCAB', 'RESULT'].includes(view) ? 'with-bottom-nav' : 'utility-main'}>
+            <motion.div key={view} initial={['HOME', 'VOCAB', 'UPLOAD'].includes(view) && !reduceMotion ? { x: view === 'HOME' ? -32 : 32, opacity: 0 } : false} animate={{ x: 0, opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}>
             {/* === CASE 1: 홈 화면 === */}
             {view === 'HOME' && (
               <div className="home-page page-width animate-fade-in">
@@ -326,6 +328,7 @@ const analyzeText = async (text: string) => {
                 />
               </div>
             )}
+            </motion.div>
           </main>
           {(view === 'HOME' || view === 'VOCAB' || view === 'RESULT') && <BottomNav active={view} onHome={goHome} onScan={() => navigateTo('REALTIME')} onVocab={() => navigateTo('VOCAB')} />}
         </div>
