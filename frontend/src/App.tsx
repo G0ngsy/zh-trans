@@ -33,10 +33,13 @@ interface AnalysisResult {
   hanja_read: string;
   literary: VocabItem[]; // ✨ 위에서 정의한 VocabItem 배열로 연결
   colloquial: string;
+  source?: "hf";
+  translationStatus?: "pending" | "complete" | "error";
 }
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [splashImageReady, setSplashImageReady] = useState(false);
   const [view, setView] = useState<ViewState>('HOME');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -44,12 +47,13 @@ function App() {
 
   // --- 0. 시작 화면 제어 로직 ---
   useEffect(() => {
-     // 2.5초 뒤에 시작 화면을 닫음
+    // 이미지가 표시된 뒤 최소 2초 동안 시작 화면을 유지합니다.
+    if (!splashImageReady) return;
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 2500);
+    }, 2000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [splashImageReady]);
 
   // 1. 화면 이동을 담당하는 통합 함수 (기록을 쌓으면서 이동)
   const navigateTo = (nextView: ViewState) => {
@@ -88,6 +92,21 @@ function App() {
   }, []);
 
 
+  const showHfResult = (data: AnalysisResult) => {
+    const initial: AnalysisResult = { ...data, source: 'hf', translationStatus: 'pending' };
+    setResult(initial);
+    navigateTo('RESULT');
+    // Replace only this result; a late translation must not overwrite a newer analysis.
+    void axios.post('https://suny0731-hanyu-lens-fallback.hf.space/translate_text',
+      { text: data.original }, { timeout: 25000 }).then(response => {
+      if (response.data.status !== 'success' || !response.data.colloquial) throw new Error('Translation unavailable');
+      setResult(current => current === initial
+        ? { ...initial, colloquial: response.data.colloquial, translationStatus: 'complete' } : current);
+    }).catch(() => {
+      setResult(current => current === initial ? { ...initial, translationStatus: 'error' } : current);
+    });
+  };
+
   // 2. [핵심] 이중 서버 연결 함수 (메인 PC 서버 -> 실패 시 허깅페이스 비상 서버)
   const analyzeImage = async (file: File) => {
     setView('LOADING');
@@ -111,9 +130,8 @@ function App() {
       console.warn("메인 서버 실패, 비상 서버로 전환합니다.");
       try {
         // 2순위: 내 PC 서버 실패 시 허깅페이스로 시도
-         const fallbackRes = await axios.post(`${fallbackApi}/analyze`, formData);
-      setResult(fallbackRes.data);
-      setView('RESULT');
+         const fallbackRes = await axios.post(`${fallbackApi}/analyze?words_first=true`, formData);
+      showHfResult(fallbackRes.data);
     } catch (e) {
       alert("서버 연결 실패");
       setView('HOME');
@@ -147,9 +165,8 @@ const analyzeText = async (text: string) => {
       console.warn("메인 서버 실패, 비상 서버로 텍스트 분석 전환합니다.");
       try {
         // 2순위: 허깅페이스 비상 서버 시도
-        const fallbackResponse = await axios.post(`${fallbackApiUrl}/analyze_text`, { text });
-        setResult(fallbackResponse.data);
-        navigateTo('RESULT');
+        const fallbackResponse = await axios.post(`${fallbackApiUrl}/analyze_text`, { text, words_first: true });
+        showHfResult(fallbackResponse.data);
       } catch (_fallbackError) {
         alert("텍스트 분석 실패! 서버 연결을 확인해주세요.");
         setView('HOME');
@@ -181,7 +198,7 @@ const analyzeText = async (text: string) => {
     <div className="app-shell">
       {/* 시작 화면이 true일 때만 보여줌 */}
       <AnimatePresence>
-        {showSplash && <SplashScreen key="splash" />}
+        {showSplash && <SplashScreen key="splash" onImageReady={() => setSplashImageReady(true)} />}
       </AnimatePresence>
 
       {!showSplash && (
