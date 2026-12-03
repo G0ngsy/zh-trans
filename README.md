@@ -175,6 +175,8 @@ graph LR
 
 ## 📸 주요 화면 미리보기
 
+실제 모바일 시연 화면입니다. GIF는 무음이며, 일부 분석 대기 구간을 단축했습니다.
+
 <div align="center">
   <br />
   <table style="border: none; border-collapse: collapse;">
@@ -184,9 +186,9 @@ graph LR
       <td align="center" style="border: none; width: 33%;"><b>📸 카메라 촬영 분석</b></td>
     </tr>
     <tr style="border: none;">
-      <td align="center" style="border: none;"><img src="./frontend/src/assets/Intro.gif" width="220" /></td>
-      <td align="center" style="border: none;"><img src="./frontend/src/assets/realtime.gif" width="220" /></td>
-      <td align="center" style="border: none;"><img src="./frontend/src/assets/camera.gif" width="220" /></td>
+      <td align="center" style="border: none;"><img src="./docs/media/feature-gifs/01-intro.gif" width="220" alt="인트로와 홈 화면 시연" /></td>
+      <td align="center" style="border: none;"><img src="./docs/media/feature-gifs/02-realtime-ar.gif" width="220" alt="실시간 AR 병음 표시 시연" /></td>
+      <td align="center" style="border: none;"><img src="./docs/media/feature-gifs/03-camera-analysis.gif" width="220" alt="카메라 영역 촬영과 분석 결과 시연" /></td>
     </tr>
     <tr style="border: none;">
       <td align="center" style="border: none;"><sub>판다와 함께 시작하는<br>학습 스플래시</sub></td>
@@ -202,13 +204,13 @@ graph LR
       <td align="center" style="border: none; width: 33%;"><b>🔊 단어장 & TTS</b></td>      
     </tr>
     <tr style="border: none;">
-      <td align="center" style="border: none;"><img src="./frontend/src/assets/imageupload.gif" width="220" /></td>
-      <td align="center" style="border: none;"><img src="./frontend/src/assets/text.gif" width="220" /></td>
-      <td align="center" style="border: none;"><img src="./frontend/src/assets/wordlistTTS.gif" width="220" /></td>
+      <td align="center" style="border: none;"><img src="./docs/media/feature-gifs/04-image-upload.gif" width="220" alt="이미지 업로드와 중국어 분석 시연" /></td>
+      <td align="center" style="border: none;"><img src="./docs/media/feature-gifs/05-text-analysis.gif" width="220" alt="텍스트 입력과 병음 및 단어 풀이 시연" /></td>
+      <td align="center" style="border: none;"><img src="./docs/media/feature-gifs/06-vocabulary-tts.gif" width="220" alt="단어 저장과 단어장 음성 재생 동작 시연" /></td>
     </tr>
     <tr style="border: none;">
       <td align="center" style="border: none;"><sub>갤러리에 저장된 이미지의<br>한자 분석 및 번역</sub></td>
-      <td align="center" style="border: none;"><sub>문법 단위별 해독 및<br>품사 정보 제공</sub></td>
+      <td align="center" style="border: none;"><sub>문장·병음 확인 및<br>단어별 뜻 풀이</sub></td>
       <td align="center" style="border: none;"><sub>원어민 발음 청취 및<br>개인 단어장 저장</sub></td>
     </tr>
   </table>
